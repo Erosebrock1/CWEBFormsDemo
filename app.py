@@ -148,16 +148,37 @@ def admin_profiles_append_comments():
 def admin_profiles_delete_first():
     try:
         all_profiles = Profile.query.order_by(Profile.id).all()
-        
+
         if len(all_profiles) < 1:
             error = "No profiles to delete."
             profiles = Profile.query.all()
             return render_template('admin_profiles.html', profiles=profiles, error=error)
-        
+
         first_profile = all_profiles[0]
         db.session.delete(first_profile)
         db.session.commit()
+
+        return redirect(url_for('admin_profiles'))
+
+    except Exception as e:
+        db.session.rollback()
+        error = f"Error deleting first profile: {str(e)}"
+        profiles = Profile.query.all()
+        return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+@app.route('/admin/profiles/deletebutton', methods=['POST'])
+def admin_profiles_delete_button():
+    try:
+        profile_id = request.form.get('profileId', '').strip()
+        profile_to_delete = Profile.query.filter_by(id=profile_id).first()
         
+        if not profile_to_delete:
+            error = f"No Profiles found with ID: {profile_id}"
+            profiles = Profile.query.all()
+            return render_template('admin_profiles.html', profiles=profiles, error=error)
+        
+        db.session.delete(profile_to_delete)
+        db.session.commit()
         return redirect(url_for('admin_profiles'))
     
     except Exception as e:

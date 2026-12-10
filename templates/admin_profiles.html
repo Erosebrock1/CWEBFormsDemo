@@ -6,46 +6,67 @@
 {% endif %}
 
 <a href="{{ url_for('admin_profiles_append_comments')}}"
-><button>Add Accommodations Reminder to Comments</button></a>
+  ><button>Add Accommodations Reminder to Comments</button></a
+>
 
 <a href="{{ url_for('admin_profiles_delete_first') }}"
-><button>Remove first Entry</button></a>
+  ><button>Remove first Entry</button></a
+>
 
+<form method="POST">
+  <div>
+    <label for="name_search">Search Names:</label>
+    <input id="name_search" name="name_search" />
+  </div>
 
-<form method="POST"> 
-<div>
-<label for="name_search">Search Names:</label>
-<input id="name_search" name="name_search">
-</div>
-
-<button type="submit">Search</button>
+  <button type="submit">Search</button>
 </form>
 
-
-
 <table style="border: 1px solid">
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Quan</th>
-        <th>Comments</th>
-        <th>Relation</th>
-        <th>Accommodations</th>
-        <th>Created At</th>
-    </tr>
-    {% for profile in profiles %}
-    <tr>
-        <td>{{profile.id}}</td>
-        <td>{{profile.name}}</td>
-        <td>{{profile.email}}</td>
-        <td>{{profile.quan}}</td>
-        <td>{{profile.comments}}</td>
-        <td>{{profile.rel}}</td>
-        <td>{{profile.accommodations}}</td>
-        <td>{{profile.created_at}}</td>
-    </tr>
-    {% endfor %}
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Quan</th>
+    <th>Comments</th>
+    <th>Relation</th>
+    <th>Accommodations</th>
+    <th>Created At</th>
+    <th>Edit</th>
+    <th>Delete</th>
+  </tr>
+  {% for profile in profiles %}
+  <tr>
+    <td>{{ profile.id }}</td>
+    <td>{{ profile.name }}</td>
+    <td>{{ profile.email }}</td>
+    <td>{{ profile.quan }}</td>
+    <td>{{ profile.comments }}</td>
+    <td>{{ profile.rel }}</td>
+    <td>{{ profile.accommodations }}</td>
+    <td>{{ profile.created_at }}</td>
+    <td>
+  {#    <div>
+        <a
+          href="{{ url_for('admin_profiles_edit') }}?profileId={{ profile.id }}"
+        >
+          <button>Edit</button>
+        </a>
+      </div> #}
+    </td>
+    <td>
+      <div>
+        <form
+          method="POST"
+          action="{{ url_for('admin_profiles_delete_button') }}"
+        >
+          <input type="hidden" name="profileId" value="{{ profile.id }}" />
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
 </table>
 
 {% endblock content %}
